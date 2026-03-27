@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saúde da Mulher | Portal do Aluno</title>
+    <!-- Tailwind CSS para o design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Configuração de cores personalizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                            900: '#831843',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Transições suaves */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 antialiased">
+
+    <!-- Cabeçalho / Hero Section -->
+    <header class="bg-brand-700 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <span class="inline-block py-1 px-3 rounded-full bg-brand-900 bg-opacity-50 text-brand-100 text-sm font-semibold tracking-wider mb-4">
+                        CURSO DE ENFERMAGEM
+                    </span>
+                    <h1 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight">Saúde da Mulher</h1>
+                    <p class="text-brand-100 text-lg md:text-xl max-w-2xl">
+                        Portal de materiais de apoio, aulas e referências para consulta. 
+                        Acompanhe a linha de cuidado, desde a atenção primária até a obstetrícia.
+                    </p>
+                    <div class="mt-6 flex items-center justify-center md:justify-start gap-2 text-brand-100">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                        <span>Facilitador: <strong>Prof. Fábio Enfermeiro</strong> (Escola ZAINE)</span>
+                    </div>
+                </div>
+                <!-- Ilustração abstrata/ícone -->
+                <div class="hidden md:block bg-brand-600 p-6 rounded-full shadow-lg">
+                    <i data-lucide="heart-pulse" class="w-24 h-24 text-white"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Pesquisa e Filtro -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+        <div class="bg-white rounded-xl shadow-md p-4 flex items-center gap-4">
+            <i data-lucide="search" class="text-gray-400 w-6 h-6 ml-2"></i>
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Pesquisar por aula, tema ou palavra-chave..." 
+                class="w-full text-lg outline-none text-gray-700 bg-transparent"
+                onkeyup="filterCards()"
+            >
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal - Lista de Aulas -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <div class="mb-8 flex items-center justify-between">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <i data-lucide="book-open" class="text-brand-600"></i>
+                Repositório de Aulas
+            </h2>
+            <span class="text-sm text-gray-500 font-medium bg-gray-200 py-1 px-3 rounded-full">5 Materiais Disponíveis</span>
+        </div>
+
+        <!-- Grid de Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="materialsGrid">
+
+            <!-- Card Aula 1 -->
+            <article class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 card-hover flex flex-col h-full material-card" data-title="aula 1 politicas publicas saude da mulher sus">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="bg-orange-100 text-orange-600 p-3 rounded-lg">
+                        <i data-lucide="presentation" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider bg-gray-100 px-2 py-1 rounded">PPTX</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Aula 1: Políticas Públicas</h3>
+                <p class="text-gray-600 text-sm mb-6 flex-grow">
+                    Uma jornada histórica, crítica e transformadora — da invisibilidade à integralidade do cuidado no SUS. Inclui Rede Cegonha e Rede Alyne.
+                </p>
+                <a href="#" class="w-full inline-flex justify-center items-center gap-2 bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white font-semibold py-2.5 px-4 rounded-lg transition-colors border border-brand-200 hover:border-brand-600">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Baixar Apresentação
+                </a>
+            </article>
+
+            <!-- Card Pré-natal -->
+            <article class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 card-hover flex flex-col h-full material-card" data-title="pre natal aps atencao primaria gestante">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="bg-red-100 text-red-600 p-3 rounded-lg">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider bg-gray-100 px-2 py-1 rounded">PDF</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Pré-natal na APS</h3>
+                <p class="text-gray-600 text-sm mb-6 flex-grow">
+                    Assistência, prevenção e cuidado integral no pré-natal de baixo risco na Atenção Primária à Saúde. Importância epidemiológica e calendário de consultas.
+                </p>
+                <a href="#" class="w-full inline-flex justify-center items-center gap-2 bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white font-semibold py-2.5 px-4 rounded-lg transition-colors border border-brand-200 hover:border-brand-600">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Baixar PDF
+                </a>
+            </article>
+
+            <!-- Card Saúde Reprodutiva -->
+            <article class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 card-hover flex flex-col h-full material-card" data-title="saude reprodutiva materna planejamento familiar lactacao">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="bg-red-100 text-red-600 p-3 rounded-lg">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider bg-gray-100 px-2 py-1 rounded">PDF</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Saúde Reprodutiva e Materna</h3>
+                <p class="text-gray-600 text-sm mb-6 flex-grow">
+                    Planejamento familiar como direito humano, métodos contraceptivos, autonomia da mulher e a importância do aleitamento materno.
+                </p>
+                <a href="#" class="w-full inline-flex justify-center items-center gap-2 bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white font-semibold py-2.5 px-4 rounded-lg transition-colors border border-brand-200 hover:border-brand-600">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Baixar PDF
+                </a>
+            </article>
+
+            <!-- Card Aula 4 -->
+            <article class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 card-hover flex flex-col h-full material-card" data-title="aula 4 afeccoes ginecologicas vulvovaginites cancer">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="bg-red-100 text-red-600 p-3 rounded-lg">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider bg-gray-100 px-2 py-1 rounded">PDF</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Aula 4: Afecções Ginecológicas</h3>
+                <p class="text-gray-600 text-sm mb-6 flex-grow">
+                    Condições clínicas do sistema reprodutor: Vulvovaginites, ISTs e rastreio/prevenção do câncer de colo de útero e mamas.
+                </p>
+                <a href="#" class="w-full inline-flex justify-center items-center gap-2 bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white font-semibold py-2.5 px-4 rounded-lg transition-colors border border-brand-200 hover:border-brand-600">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Baixar PDF
+                </a>
+            </article>
+
+            <!-- Card Jornada Obstétrica -->
+            <article class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 card-hover flex flex-col h-full material-card" data-title="parto puerperio obstetricia complicacoes gestacao eclampsia diabetes">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="bg-red-100 text-red-600 p-3 rounded-lg">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider bg-gray-100 px-2 py-1 rounded">PDF</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Parto e Puerpério</h3>
+                <p class="text-gray-600 text-sm mb-6 flex-grow">
+                    Complicações na gestação: Síndromes hipertensivas (Pré-eclâmpsia, HELLP), Diabetes Gestacional e os aspectos psicológicos do puerpério.
+                </p>
+                <a href="#" class="w-full inline-flex justify-center items-center gap-2 bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white font-semibold py-2.5 px-4 rounded-lg transition-colors border border-brand-200 hover:border-brand-600">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Baixar PDF
+                </a>
+            </article>
+
+        </div>
+
+        <!-- Mensagem de "Nenhum resultado" oculta por padrão -->
+        <div id="noResults" class="hidden text-center py-12">
+            <i data-lucide="search-x" class="w-16 h-16 text-gray-300 mx-auto mb-4"></i>
+            <h3 class="text-lg font-medium text-gray-900">Nenhum material encontrado</h3>
+            <p class="text-gray-500">Tente pesquisar usando outros termos.</p>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-gray-500 text-sm text-center md:text-left">
+                &copy; 2026 Escola ZAINE - Disciplina de Saúde da Mulher.<br>
+                Material exclusivo para fins acadêmicos.
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="text-gray-400 hover:text-brand-600 transition-colors" title="Contato Dúvidas">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-brand-600 transition-colors" title="Grupo da Turma">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inicialização dos Ícones e Lógica de Pesquisa -->
+    <script>
+        // Iniciar os ícones do Lucide
+        lucide.createIcons();
+
+        // Função para filtrar os cards de acordo com a pesquisa
+        function filterCards() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const cards = document.querySelectorAll('.material-card');
+            const noResultsMessage = document.getElementById('noResults');
+            let hasVisibleCards = false;
+
+            cards.forEach(card => {
+                // Pega os termos de busca definidos no atributo data-title e o texto visível do card
+                const searchTerms = card.getAttribute('data-title').toLowerCase();
+                const cardText = card.innerText.toLowerCase();
+
+                if (searchTerms.includes(filter) || cardText.includes(filter)) {
+                    card.style.display = 'flex';
+                    hasVisibleCards = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Mostra ou esconde a mensagem de "nenhum resultado"
+            if (hasVisibleCards) {
+                noResultsMessage.classList.add('hidden');
+            } else {
+                noResultsMessage.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
